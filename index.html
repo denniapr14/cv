@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV - Deni Aprianto</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --text-dark: #2c3e50;
+            --text-light: #7f8c8d;
+            --bg-light: #ecf0f1;
+            --bg-white: #ffffff;
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+            --border-radius: 10px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .cv-wrapper {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 30px;
+            background: var(--bg-white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            margin-top: 30px;
+            position: relative;
+        }
+
+        .sidebar {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 40px 30px;
+            position: sticky;
+            top: 0;
+            height: fit-content;
+            align-self: start;
+        }
+
+        .profile {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .profile:hover {
+            transform: scale(1.05);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 5px solid white;
+            margin-bottom: 20px;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .profile-img:hover {
+            transform: rotate(5deg);
+        }
+
+        .profile h1 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .profile .title {
+            font-size: 1rem;
+            opacity: 0.9;
+            font-style: italic;
+        }
+
+        .contact-info {
+            margin-bottom: 40px;
+        }
+
+        .contact-info h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+            display: inline-block;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            transition: var(--transition);
+        }
+
+        .contact-item:hover {
+            transform: translateX(10px);
+        }
+
+        .contact-item i {
+            width: 20px;
+            margin-right: 15px;
+            font-size: 1.1rem;
+        }
+
+        .skills {
+            margin-bottom: 40px;
+        }
+
+        .skills h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .skill-item {
+            margin-bottom: 20px;
+        }
+
+        .skill-name {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+        }
+
+        .skill-bar {
+            height: 8px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .skill-progress {
+            height: 100%;
+            background: white;
+            border-radius: 4px;
+            transition: width 2s ease;
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+
+        .skill-progress[data-width="95%"] {
+            width: 95%;
+        }
+
+        .skill-progress[data-width="90%"] {
+            width: 90%;
+        }
+
+        .skill-progress[data-width="85%"] {
+            width: 85%;
+        }
+
+        .skill-progress[data-width="80%"] {
+            width: 80%;
+        }
+
+        .skill-progress[data-width="75%"] {
+            width: 75%;
+        }
+
+        .skill-progress[data-width="70%"] {
+            width: 70%;
+        }
+
+        .skill-progress[data-width="65%"] {
+            width: 65%;
+        }
+
+        .languages {
+            margin-bottom: 40px;
+        }
+
+        .languages h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .language-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .main-content {
+            padding: 40px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+            padding: 30px;
+            background: var(--bg-light);
+            border-radius: var(--border-radius);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .section:hover {
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .section:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .section:nth-child(2) {
+            animation-delay: 0.3s;
+        }
+
+        .section:nth-child(3) {
+            animation-delay: 0.5s;
+        }
+
+        .section:nth-child(4) {
+            animation-delay: 0.7s;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid var(--secondary-color);
+            display: inline-block;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--accent-color);
+        }
+
+        .about-text {
+            color: var(--text-light);
+            line-height: 1.8;
+            text-align: justify;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 2px;
+            height: 100%;
+            background: var(--secondary-color);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .timeline-item:hover {
+            transform: translateX(10px);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -35px;
+            top: 25px;
+            width: 12px;
+            height: 12px;
+            background: var(--secondary-color);
+            border-radius: 50%;
+            border: 3px solid white;
+        }
+
+        .timeline-date {
+            color: var(--secondary-color);
+            font-weight: bold;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+
+        .timeline-title {
+            font-size: 1.2rem;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+
+        .timeline-company {
+            color: var(--text-light);
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+
+        .timeline-description {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        .timeline-description ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+
+        .timeline-description li {
+            margin-bottom: 5px;
+        }
+
+        .certificates {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .certificate-item {
+            flex: 1;
+            min-width: 250px;
+            background: white;
+            padding: 20px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .certificate-item:hover {
+            transform: scale(1.05);
+        }
+
+        .certificate-icon {
+            font-size: 3rem;
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+        }
+
+        .certificate-name {
+            font-size: 1.1rem;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .profile,
+        .contact-info,
+        .skills,
+        .languages {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .contact-info {
+            animation-delay: 0.2s;
+        }
+
+        .skills {
+            animation-delay: 0.4s;
+        }
+
+        .languages {
+            animation-delay: 0.6s;
+        }
+
+        @media (max-width: 768px) {
+            .cv-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                position: static;
+                text-align: center;
+            }
+
+            .profile {
+                display: inline-block;
+            }
+
+            .contact-item {
+                justify-content: center;
+            }
+
+            .main-content {
+                padding: 20px;
+            }
+
+            .section {
+                padding: 20px;
+            }
+
+            .timeline {
+                padding-left: 20px;
+            }
+
+            .timeline-item::before {
+                left: -25px;
+            }
+        }
+
+        @media print {
+            .sidebar {
+                background: var(--primary-color) !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .cv-wrapper {
+                box-shadow: none !important;
+            }
+
+            body {
+                background: white !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="cv-wrapper">
+            <aside class="sidebar">
+                <div class="profile">
+                    <img src="https://picsum.photos/seed/deniaprianto/150/150" alt="Profile" class="profile-img">
+                    <h1>Deni Aprianto</h1>
+                    <p class="title">Web Developer</p>
+                </div>
+
+                <div class="contact-info">
+                    <h3><i class="fas fa-address-card"></i> Kontak</h3>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span>0819-3700-3001</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>denniapr14@gmail.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>jl. Anggur H8 No.29 RT 2 RW 6, Bugul Kidul, Kota Pasuruan</span>
+                    </div>
+                </div>
+
+                <div class="skills">
+                    <h3><i class="fas fa-code"></i> Keahlian</h3>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>PHP (CodeIgniter, Laravel)</span>
+                            <span>95%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-width="95%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>MySQL</span>
+                            <span>90%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-width="90%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>HTML/CSS/Bootstrap</span>
+                            <span>85%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-width="85%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>JavaScript/jQuery</span>
+                            <span>80%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-width="80%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>RESTful API</span>
+                            <span>85%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-width="85%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>Git/GitHub</span>
+                            <span>80%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-width="80%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>cPanel</span>
+                            <span>75%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-width="75%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>Java</span>
+                            <span>70%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-width="70%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>Flutter</span>
+                            <span>65%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-width="65%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="languages">
+                    <h3><i class="fas fa-language"></i> Bahasa</h3>
+                    <div class="language-item">
+                        <span>Bahasa Indonesia</span>
+                        <span>Native</span>
+                    </div>
+                    <div class="language-item">
+                        <span>English</span>
+                        <span>Professional</span>
+                    </div>
+                </div>
+            </aside>
+
+            <main class="main-content">
+                <section class="section">
+                    <h2 class="section-title">Tentang Saya</h2>
+                    <p class="about-text">
+                        Saya seorang Web Developer dengan pengalaman 5+ tahun dalam Mengembangkan dan memelihara 5+ aplikasi web menggunakan CodeIgniter 3 dan Laravel 9, MySQL, JavaScript, dan jQuery. 
+                        Berdedikasi untuk menciptakan solusi web yang efisien, skalabel, dan user-friendly. 
+                        Selalu bersemangat untuk mempelajari teknologi baru dan meningkatkan kualitas kode serta pengalaman pengguna.
+                    </p>
+                </section>
+
+                <section class="section">
+                    <h2 class="section-title">Pengalaman Kerja</h2>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-date">2018 - 2024</div>
+                            <div class="timeline-title">Web Developer</div>
+                            <div class="timeline-company">PT Citra Argo Tirta</div>
+                            <div class="timeline-description">
+                                <ul>
+                                    <li>Mengembangkan dan memelihara aplikasi web menggunakan CodeIgniter 3 dan Laravel 9 (PHP, MySQL, JavaScript/jQuery)</li>
+                                    <li>Membangun API RESTful untuk integrasi dengan aplikasi mobile dan pihak ketiga</li>
+                                    <li>Mengimplementasikan sistem pembayaran Midtrans untuk transaksi online</li>
+                                    <li>Menangani deployment & maintenance website (cPanel/SSH), termasuk konfigurasi database</li>
+                                    <li>Menggunakan Git/GitHub untuk kolaborasi tim dan version control</li>
+                                    <li>Membuat modul sistem seperti manajemen user dan laporan</li>
+                                    <li>Melakukan optimasi performa dan perbaikan bug untuk meningkatkan pengalaman pengguna</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="section">
+                    <h2 class="section-title">Pendidikan</h2>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-date">2025</div>
+                            <div class="timeline-title">Sarjana Informatika</div>
+                            <div class="timeline-company">UBHINUS</div>
+                            <div class="timeline-description">
+                                IPK: 3.44
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-date">2017</div>
+                            <div class="timeline-title">Diploma III Manajemen Informatika</div>
+                            <div class="timeline-company">POLITEKNIK NEGERI MALANG</div>
+                            <div class="timeline-description">
+                                IPK: 3.60
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="section">
+                    <h2 class="section-title">Sertifikasi</h2>
+                    <div class="certificates">
+                        <div class="certificate-item">
+                            <div class="certificate-icon">
+                                <i class="fas fa-database"></i>
+                            </div>
+                            <h3 class="certificate-name">MySQL Bootcamp</h3>
+                        </div>
+                        <div class="certificate-item">
+                            <div class="certificate-icon">
+                                <i class="fas fa-code"></i>
+                            </div>
+                            <h3 class="certificate-name">Web Developer</h3>
+                        </div>
+                        <div class="certificate-item">
+                            <div class="certificate-icon">
+                                <i class="fas fa-paint-brush"></i>
+                            </div>
+                            <h3 class="certificate-name">Web & Mobile Designer: UI/UX</h3>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+</body>
+</html>
